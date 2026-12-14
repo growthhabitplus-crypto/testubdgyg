@@ -27,3 +27,18 @@ footer img{display:block;object-fit:contain;background:#fff}
 @media(max-width:900px){.brand{width:150px;flex-basis:150px}.hero-banner{margin-inline:18px}}
 @media(max-width:650px){.brand{width:122px;height:58px;flex-basis:122px}.brand img{object-fit:contain}.hero-banner{height:164px;min-height:164px;margin:7px 12px 0;border-radius:12px;padding:0}.hero-slide{padding:15px 15px 19px}.hero-slide .banner-copy{max-width:68%}.hero-slide .banner-kicker{font-size:7px;letter-spacing:1px}.hero-slide .banner-copy h1{font-size:20px;line-height:1.08;margin:7px 0 5px}.hero-slide .banner-copy p{font-size:8px;line-height:1.35;margin-bottom:8px;max-width:190px}.hero-slide .banner-cta{font-size:8px;padding:7px 10px}.hero-slide .banner-visual{right:-3%;width:39%}.hero-slide .gamepad{font-size:58px}.hero-slide .phone-mock{width:49px;height:95px;right:5%;top:28px;border-width:2px;gap:4px}.hero-slide .phone-check{width:20px;height:20px;font-size:13px}.hero-slide .phone-mock b{font-size:5px}.hero-slide .phone-mock small{font-size:4px}.hero-slide .coin{width:20px;height:20px;font-size:9px}.slider-controls{right:10px;bottom:22px;gap:5px}.slide-arrow{width:20px;height:20px;font-size:15px}.slide-dot{width:5px;height:5px}.slide-dot.active{width:14px}.banner-ribbon{font-size:6px;padding:4px;letter-spacing:1.5px}.wallet-wrap{margin-top:17px}}
 @media(prefers-reduced-motion:reduce){.hero-slide{transition:none}}
+
+/* V5: local brand assets, illustrated hero banner and product photos */
+.brand img{object-fit:contain;object-position:left center;background:transparent}
+footer img{object-fit:contain;background:transparent}
+.hero-slide::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,55,37,.96) 0%,rgba(3,70,45,.76) 43%,rgba(3,70,45,.08) 100%),url("assets/hero-digital-upgrade.png") center right/cover no-repeat;z-index:0}
+.hero-slide:nth-child(2)::before{background-position:center right}
+.hero-slide:nth-child(3)::before{background-position:70% center}
+.hero-slide .banner-copy{z-index:2}
+.hero-slide .banner-visual{display:none}
+.product-art{background:#075b35}
+.product-art::before,.product-art::after{display:none}
+.product-art .product-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.product-art .art-name{left:9px;top:8px;padding:4px 6px;border-radius:5px;background:#003d2bba;color:#fff;font-size:8px;letter-spacing:.5px}
+.product-art .art-tag{right:7px;bottom:6px;padding:3px 5px;border-radius:4px;background:#003d2bb8;color:#fff;font-size:6px}
+@media(max-width:650px){.hero-slide::before{background-image:linear-gradient(90deg,rgba(3,55,37,.96) 0%,rgba(3,70,45,.78) 48%,rgba(3,70,45,.1) 100%),url("assets/hero-digital-upgrade.png");background-position:center right}.product-art .art-name{font-size:6px;left:5px;top:5px;padding:3px 4px}.product-art .art-tag{display:none}}

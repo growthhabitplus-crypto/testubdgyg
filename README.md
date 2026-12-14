@@ -1,16 +1,15 @@
-# Upgrader BD — branded storefront starter
+# Upgrader BD — Homepage V5
 
-Responsive Bangla/English storefront prototype using the supplied Upgrader BD logo and its green/orange brand palette. The visual direction follows the supplied Leak Studio mobile-homepage reference while keeping Upgrader BD's own branding.
+Static HTML/CSS/JavaScript demo storefront.
 
-## Preview locally
-Open `index.html` in a browser.
+## Deploy on Vercel
+1. Extract this ZIP.
+2. Upload/replace `index.html`, `style.css`, `script.js`, `README.md`, and the complete `assets/` folder in the root of your GitHub repository.
+3. Commit the changes. Vercel will automatically redeploy when connected to GitHub.
 
-## Deploy to Vercel
-1. Create a GitHub repository and upload the contents of this folder.
-2. Import the repository at https://vercel.com/new.
-3. Framework preset: Other; Build command: leave empty; Output directory: `.`.
-4. Deploy, then add `upgrader.com.bd` in Vercel Project → Settings → Domains.
-5. Add the DNS records Vercel displays at your domain registrar.
+## Included local assets
+- `assets/upgrader-logo.png` — trimmed transparent brand logo
+- `assets/hero-digital-upgrade.png` — promotional hero artwork
+- Product demo artwork for Free Fire, PUBG, Google Play, Netflix, Spotify and Canva
 
-## Before launch
-This is a frontend prototype. Product catalogue/prices, real cart and checkout, customer accounts, order management, admin panel, payment gateway and transactional email still need backend integration. Do not collect real payments with this demo.
+All products, prices, wallet balance, cart and checkout interactions are demo-only. No real orders or payments are processed.
