@@ -139,3 +139,5 @@ body.profile-open{overflow:hidden}
 #orderManualPayment{display:grid;gap:9px}
 #orderManualPayment[hidden]{display:none}
 .checkout-panel .payment-instruction{background:#edf7ef;padding:12px;border-radius:9px;color:#42644c;font-size:13px}
+
+.product-actions{display:flex;gap:7px;align-items:center}.product-actions .add-btn{flex:1}.buy-now-btn{border:0;border-radius:9px;padding:10px 12px;background:#123f2c;color:#fff;font-size:11px;font-weight:800}.status-tabs{display:flex;gap:7px;overflow-x:auto;padding:8px 0}.status-tabs button{border:1px solid #dce9df;border-radius:20px;background:#f7fbf8;padding:8px 13px}.status-tabs button.active{background:#087b45;color:white}.product-detail-panel form{display:grid;gap:10px}.product-detail-panel input{width:100%;padding:12px;border:1px solid #dce9df;border-radius:9px}.product-detail-total{display:flex;justify-content:space-between;padding:12px;background:#edf7ef;border-radius:10px}.product-detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.product-detail-actions button{padding:12px;border:0;border-radius:9px;font-weight:800}.checkout-details{display:block;font-size:11px}
