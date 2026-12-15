@@ -63,7 +63,7 @@ document.getElementById('refreshAdminDeposits').addEventListener('click',loadAdm
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProfile();closeWallet();closeAdminPanel();closeSupport();}});
 function showSignedIn(user){
   document.getElementById('profileGuest').classList.add('hidden');document.getElementById('profileUser').classList.remove('hidden');
-  document.getElementById('signedName').textContent=user.displayName||'Upgrader BD Customer';const member=document.getElementById('profileMemberSince');if(member){const created=user.metadata?.creationTime;member.textContent=created?'Member since: '+new Date(created).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'Upgrader BD member';}document.getElementById('signedEmail').textContent=user.email||'';
+  document.getElementById('signedName').textContent=user.displayName||'Upgrader BD Customer';const member=document.getElementById('profileMemberSince');if(member){const created=user.metadata?.creationTime;member.innerHTML='<span class="member-since-icon">▦</span><span><small>MEMBER SINCE</small><b>'+(created?new Date(created).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'Welcome to Upgrader BD')+'</b></span>';}document.getElementById('signedEmail').textContent=user.email||'';
   const avatar=document.getElementById('signedAvatar');if(user.photoURL){avatar.src=user.photoURL;avatar.style.display='block'}else avatar.style.display='none';
   const account=document.getElementById('profileBtn');account.querySelector('.avatar').textContent='✓';account.querySelector('small').textContent=lang==='bn'?'অ্যাকাউন্ট':'Account';account.querySelector('b').textContent=(user.displayName||'My Profile').split(' ')[0];
   document.getElementById('authConfigNote').classList.add('hidden');
@@ -85,7 +85,7 @@ async function ensureWalletUser(user){
     const balance=doc.exists?Number(doc.data().balance||0):0;
     document.getElementById('walletBalance').textContent=formatTaka(balance);
     document.getElementById('walletModalBalance').textContent=formatTaka(balance);
-    const headerBalance=document.getElementById('headerWalletBalance');if(headerBalance)headerBalance.textContent=formatTaka(balance);const checkoutBalance=document.getElementById('checkoutWalletBalance');if(checkoutBalance)checkoutBalance.textContent=formatTaka(balance);const checkoutOption=document.getElementById('checkoutWalletOption');if(checkoutOption)checkoutOption.textContent=formatTaka(balance)+' available';
+    const headerBalance=document.getElementById('headerWalletBalance');if(headerBalance)headerBalance.textContent=formatTaka(balance);const profileBalance=document.getElementById('profileBalance');if(profileBalance)profileBalance.textContent=formatTaka(balance);const checkoutBalance=document.getElementById('checkoutWalletBalance');if(checkoutBalance)checkoutBalance.textContent=formatTaka(balance);const checkoutOption=document.getElementById('checkoutWalletOption');if(checkoutOption)checkoutOption.textContent=formatTaka(balance)+' available';
   },err=>{console.error(err);notify('Wallet balance load হয়নি। Firestore rules পরীক্ষা করুন।')});
 }
 function loadDepositHistory(){
