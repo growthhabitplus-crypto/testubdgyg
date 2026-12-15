@@ -389,3 +389,5 @@ body.profile-open{overflow:hidden}
 .header-add-funds:hover .add-funds-label,.header-add-funds:focus-visible .add-funds-label{opacity:1;transform:translateY(0)}
 .header-add-funds:focus-visible{outline:3px solid #a8dfbd;outline-offset:3px}
 @media(max-width:520px){.header-balance{gap:7px;padding:5px 6px 5px 9px}.header-balance .header-add-funds{width:31px;height:31px;min-width:31px}}
+
+.whatsapp-overlay{position:fixed;inset:0;z-index:1002;display:none;align-items:center;justify-content:center;padding:18px}.whatsapp-overlay.open{display:flex}.whatsapp-overlay .settings-panel{position:relative;z-index:1}.whatsapp-overlay .settings-backdrop{position:absolute;inset:0;background:#10251b80;backdrop-filter:blur(3px)}.whatsapp-open-link{display:flex;align-items:center;justify-content:center;margin-top:12px;min-height:44px;border:1px solid #d8e9de;border-radius:12px;color:#087b45;text-decoration:none;font-weight:700}
