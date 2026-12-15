@@ -54,7 +54,7 @@ $('checkoutForm').addEventListener('submit',async e=>{
    }
    tx.set(ref,{uid:currentUser.uid,name:currentUser.displayName||'',email:currentUser.email||'',items:items.map(p=>({productId:p.id,name:p.en,qty:1,unitPrice:p.price})),total,paymentMethod:method,paymentStatus:method==='Wallet'?'paid':'pending_verification',trxId:method==='Wallet'?'':trx,status:method==='Wallet'?'confirmed':'pending_payment',createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
   });
-  cart.length=0;$('cartCount').textContent='0';e.target.reset();hide('checkoutOverlay');notify('অর্ডার জমা হয়েছে।');showOrders();if(isWalletAdmin)loadAdminOrders();
+  cart.length=0;$('cartCount').textContent='0';e.target.reset();$('orderManualPayment').hidden=true;hide('checkoutOverlay');notify('অর্ডার জমা হয়েছে।');showOrders();if(isWalletAdmin)loadAdminOrders();
  }catch(err){notify('অর্ডার হয়নি: '+(err.message||err.code))}
  finally{btn.disabled=false}
 });
