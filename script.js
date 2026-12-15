@@ -11,7 +11,7 @@ const products=[
 const more=[['🎬','YouTube Premium','ইউটিউব প্রিমিয়াম','Entertainment'],['🎮','Game Credits','গেম ক্রেডিট','Gaming'],['📱','Social Media Services','সোশ্যাল মিডিয়া সার্ভিস','Social'],['💳','Digital Gift Cards','ডিজিটাল গিফট কার্ড','Gift Cards']];
 let lang='bn',cart=0;const grid=document.getElementById('productGrid'),moreGrid=document.getElementById('moreGrid');
 function money(n){return '৳'+n.toLocaleString('en-US')}
-function render(){const q=(document.getElementById('searchInput')?.value||'').toLowerCase();grid.innerHTML='';products.filter(p=>(p.en+' '+p.bn+' '+p.type+' '+p.art).toLowerCase().includes(q)).forEach(p=>{const d=document.createElement('article');d.className='product';d.innerHTML=`<div class="product-art ${p.className}"><img class="product-photo" src="${p.image}" alt="${p.en} artwork" loading="lazy" onerror="this.style.display='none'"><span class="art-name">${p.art}</span><span class="art-tag">UPGRADER BD</span></div><div class="product-info"><span class="product-type">${p.type}</span><h4>${lang==='bn'?p.bn:p.en}</h4><p>${lang==='bn'?p.descBn:p.descEn}</p><div class="product-foot"><span class="product-price">${money(p.price)}<small>${lang==='bn'?'মূল্য':'Price'}</small></span><button class="add-btn" data-id="${p.id}">${lang==='bn'?'কার্টে যোগ':'Add to cart'} ＋</button></div></div>`;d.querySelector('button').onclick=()=>{cart++;document.getElementById('cartCount').textContent=cart;notify(lang==='bn'?'পণ্য কার্টে যোগ হয়েছে।':'Product added to cart.');};grid.appendChild(d)});if(!grid.children.length)grid.innerHTML=`<p class="empty">${lang==='bn'?'কোনো পণ্য পাওয়া যায়নি।':'No products found.'}</p>`;}
+function render(){const q=(document.getElementById('searchInput')?.value||'').toLowerCase();grid.innerHTML='';products.filter(p=>(p.en+' '+p.bn+' '+p.type+' '+p.art).toLowerCase().includes(q)).forEach(p=>{const d=document.createElement('article');d.className='product';d.innerHTML=`<div class="product-art ${p.className}"><img class="product-photo" src="${p.image}" alt="${p.en} artwork" loading="lazy" onerror="this.style.display='none'"><span class="art-name">${p.art}</span><span class="art-tag">UPGRADER BD</span></div><div class="product-info"><span class="product-type">${p.type}</span><h4>${lang==='bn'?p.bn:p.en}</h4><p>${lang==='bn'?p.descBn:p.descEn}</p><div class="product-foot"><span class="product-price">${money(p.price)}<small>${lang==='bn'?'মূল্য':'Price'}</small></span><div class="product-actions"><button class="add-btn" data-id="${p.id}">${lang==='bn'?'কার্টে যোগ':'Add to cart'} ＋</button><button class="buy-now-btn" data-buy="${p.id}">${lang==='bn'?'এখনই কিনুন':'Buy Now'} ↗</button></div></div></div>`;grid.appendChild(d)});if(!grid.children.length)grid.innerHTML=`<p class="empty">${lang==='bn'?'কোনো পণ্য পাওয়া যায়নি।':'No products found.'}</p>`;}
 function renderMore(){moreGrid.innerHTML=more.map(m=>`<div class="mini-product"><i>${m[0]}</i><span><b>${lang==='bn'?m[2]:m[1]}</b><small>${m[3]}</small></span></div>`).join('')}
 function notify(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
 function setLanguage(){document.documentElement.lang=lang;document.body.lang=lang;document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[lang]});document.querySelectorAll('[data-en-placeholder]').forEach(el=>el.placeholder=el.dataset[lang+'Placeholder']);document.getElementById('langBtn').textContent=lang==='bn'?'🇧🇩 বাংলা⌄':'🇬🇧 EN⌄';render();renderMore()}
@@ -85,50 +85,12 @@ function loadDepositHistory(){
   }).catch(err=>{console.error(err);document.getElementById('depositHistory').innerHTML='<p class="muted">History load হয়নি। Firestore rules পরীক্ষা করুন।</p>';});
 }
 function escapeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function statusLabel(status){return status==='approved'?'Approved':status==='rejected'?'Rejected':'Pending';}
-async function loadAdminDeposits(){
-  if(!isWalletAdmin)return;
-  const host=document.getElementById('adminDepositList');host.innerHTML='<p class="muted">লোড হচ্ছে...</p>';
-  try{
-    const snap=await db.collection('depositRequests').where('status','==','pending').limit(50).get();
-    if(snap.empty){host.innerHTML='<p class="muted">Pending request নেই।</p>';return;}
-    host.innerHTML=snap.docs.map(d=>{const r=d.data();return '<div class="admin-deposit-row" data-request="'+d.id+'"><b>'+escapeText(r.name||r.email||r.uid)+'</b><small>'+escapeText(r.method)+' · '+formatTaka(r.amount)+' · TrxID: '+escapeText(r.trxId)+'</small><div><button data-approve="'+d.id+'">Approve</button><button data-reject="'+d.id+'">Reject</button></div></div>';}).join('');
-    host.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>reviewDeposit(b.dataset.approve,true));
-    host.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>reviewDeposit(b.dataset.reject,false));
-  }catch(err){console.error(err);document.getElementById('adminPendingCount').textContent='!';host.innerHTML='<p class="muted">Admin list load হয়নি: '+escapeText(err.code||err.message)+'</p>';}
-}
-async function reviewDeposit(id,approve){
-  if(!isWalletAdmin||!currentUser)return;
-  try{
-    await db.runTransaction(async tx=>{
-      const reqRef=db.collection('depositRequests').doc(id);
-      const reqSnap=await tx.get(reqRef);
-      if(!reqSnap.exists||reqSnap.data().status!=='pending')throw new Error('এই অনুরোধটি ইতিমধ্যে প্রসেস হয়েছে।');
-      const req=reqSnap.data();
-      const userRef=db.collection('users').doc(req.uid);
-      const userSnap=await tx.get(userRef);
-      if(!userSnap.exists)throw new Error('Customer wallet পাওয়া যায়নি।');
-      if(approve){
-        const oldBalance=Number(userSnap.data().balance||0);
-        const amount=Number(req.amount);
-        if(!Number.isSafeInteger(amount)||amount<10||amount>50000)throw new Error('Invalid deposit amount.');
-        tx.update(userRef,{
-          balance:oldBalance+amount,
-          lastDepositRequestId:id,
-          updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-        });
-      }
-      tx.update(reqRef,{
-        status:approve?'approved':'rejected',
-        reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),
-        reviewedBy:currentUser.uid
-      });
-    });
-    notify(approve?'Deposit approved; balance updated.':'Deposit rejected.');
-    loadAdminDeposits();
-    loadDepositHistory();
-  }catch(err){console.error(err);notify(err.message||'Request update হয়নি।');}
-}
+function statusLabel(status){return status==='approved'?'Completed':status==='processing'?'Processing':status==='rejected'?'Rejected':'Pending';}
+let adminDepositFilter='pending';
+async function loadAdminDeposits(){if(!isWalletAdmin)return;const host=document.getElementById('adminDepositList');host.innerHTML='<p class="muted">লোড হচ্ছে...</p>';try{const snap=await db.collection('depositRequests').limit(150).get();let rows=snap.docs.map(d=>({id:d.id,...d.data()}));rows=rows.filter(r=>adminDepositFilter==='completed'?r.status==='approved':r.status===adminDepositFilter).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));host.innerHTML=rows.length?rows.map(r=>'<div class="admin-deposit-row"><b>'+escapeText(r.name||r.email||r.uid)+'</b><small>'+escapeText(r.method)+' · '+formatTaka(r.amount)+' · TrxID: '+escapeText(r.trxId)+'</small><small>'+statusLabel(r.status)+'</small><div>'+(r.status==='pending'?'<button data-processing="'+r.id+'">Processing</button><button data-complete="'+r.id+'">Complete & Add Balance</button><button data-reject="'+r.id+'">Reject</button>':r.status==='processing'?'<button data-complete="'+r.id+'">Complete & Add Balance</button><button data-reject="'+r.id+'">Reject</button>':'')+'</div></div>').join(''):'<p class="muted">এই স্ট্যাটাসে কোনো request নেই।</p>';host.querySelectorAll('[data-processing]').forEach(b=>b.onclick=()=>reviewDeposit(b.dataset.processing,'processing'));host.querySelectorAll('[data-complete]').forEach(b=>b.onclick=()=>reviewDeposit(b.dataset.complete,'approved'));host.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>reviewDeposit(b.dataset.reject,'rejected'))}catch(err){host.textContent='Admin list load হয়নি: '+escapeText(err.code||err.message)}}
+async function reviewDeposit(id,next){if(!isWalletAdmin||!currentUser)return;try{await db.runTransaction(async tx=>{const ref=db.collection('depositRequests').doc(id),snap=await tx.get(ref);if(!snap.exists||!['pending','processing'].includes(snap.data().status))throw Error('Already processed');const req=snap.data();if(next==='approved'){const ur=db.collection('users').doc(req.uid),us=await tx.get(ur);if(!us.exists)throw Error('Wallet missing');const amount=Number(req.amount);tx.update(ur,{balance:Number(us.data().balance||0)+amount,lastDepositRequestId:id,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}tx.update(ref,{status:next,reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:currentUser.uid})});notify('Add Money status updated.');loadAdminDeposits();loadDepositHistory()}catch(err){notify(err.message||'Update failed')}}
+document.getElementById('depositStatusTabs').addEventListener('click',e=>{const b=e.target.closest('[data-deposit-filter]');if(!b)return;adminDepositFilter=b.dataset.depositFilter;document.querySelectorAll('#depositStatusTabs button').forEach(x=>x.classList.toggle('active',x===b));loadAdminDeposits()});
+
 document.getElementById('depositForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!currentUser){notify('আগে Google Login করুন।');return;}
   const amount=Number(document.getElementById('depositAmount').value),trxId=document.getElementById('depositTrxId').value.trim(),method=document.querySelector('input[name="paymentMethod"]:checked')?.value;
