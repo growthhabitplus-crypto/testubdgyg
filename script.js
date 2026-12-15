@@ -36,13 +36,19 @@ const firebaseConfig = {
 };
 let firebaseReady=false, db=null, currentUser=null, isWalletAdmin=false;
 const profileOverlay=document.getElementById('profileOverlay');
-const walletOverlay=document.getElementById('walletOverlay');\nconst adminOverlay=document.getElementById('adminOverlay');
+const walletOverlay=document.getElementById('walletOverlay');
+const adminOverlay=document.getElementById('adminOverlay');
 function openProfile(){profileOverlay.classList.add('open');profileOverlay.setAttribute('aria-hidden','false');document.body.classList.add('profile-open');}
 function closeProfile(){profileOverlay.classList.remove('open');profileOverlay.setAttribute('aria-hidden','true');document.body.classList.remove('profile-open');}
-function openWallet(){walletOverlay.classList.add('open');walletOverlay.setAttribute('aria-hidden','false');document.body.classList.add('profile-open');loadDepositHistory();}\nfunction openAdminPanel(){if(!currentUser||!isWalletAdmin){notify('Admin access প্রয়োজন।');return;}adminOverlay.classList.add('open');adminOverlay.setAttribute('aria-hidden','false');document.body.classList.add('profile-open');document.getElementById('adminSignedName').textContent=currentUser.displayName||'Administrator';document.getElementById('adminSignedEmail').textContent=currentUser.email||'';loadAdminDeposits();}\nfunction closeAdminPanel(){adminOverlay.classList.remove('open');adminOverlay.setAttribute('aria-hidden','true');document.body.classList.remove('profile-open');}
+function openWallet(){walletOverlay.classList.add('open');walletOverlay.setAttribute('aria-hidden','false');document.body.classList.add('profile-open');loadDepositHistory();}
+function openAdminPanel(){if(!currentUser||!isWalletAdmin){notify('Admin access প্রয়োজন।');return;}adminOverlay.classList.add('open');adminOverlay.setAttribute('aria-hidden','false');document.body.classList.add('profile-open');document.getElementById('adminSignedName').textContent=currentUser.displayName||'Administrator';document.getElementById('adminSignedEmail').textContent=currentUser.email||'';loadAdminDeposits();}
+function closeAdminPanel(){adminOverlay.classList.remove('open');adminOverlay.setAttribute('aria-hidden','true');document.body.classList.remove('profile-open');}
 function closeWallet(){walletOverlay.classList.remove('open');walletOverlay.setAttribute('aria-hidden','true');document.body.classList.remove('profile-open');}
 document.querySelectorAll('[data-close-profile]').forEach(el=>el.addEventListener('click',closeProfile));
-document.querySelectorAll('[data-close-wallet]').forEach(el=>el.addEventListener('click',closeWallet));\ndocument.querySelectorAll('[data-close-admin]').forEach(el=>el.addEventListener('click',closeAdminPanel));\ndocument.getElementById('adminShortcut').addEventListener('click',()=>{closeProfile();openAdminPanel();});\ndocument.getElementById('refreshAdminDeposits').addEventListener('click',loadAdminDeposits);
+document.querySelectorAll('[data-close-wallet]').forEach(el=>el.addEventListener('click',closeWallet));
+document.querySelectorAll('[data-close-admin]').forEach(el=>el.addEventListener('click',closeAdminPanel));
+document.getElementById('adminShortcut').addEventListener('click',()=>{closeProfile();openAdminPanel();});
+document.getElementById('refreshAdminDeposits').addEventListener('click',loadAdminDeposits);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProfile();closeWallet();closeAdminPanel();}});
 function showSignedIn(user){
   document.getElementById('profileGuest').classList.add('hidden');document.getElementById('profileUser').classList.remove('hidden');
