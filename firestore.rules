@@ -64,6 +64,14 @@ service cloud.firestore {
         && request.resource.data.balance == resource.data.balance - getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastOrderId)).data.total
       );
 
+      ) || (
+        signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['whatsappNumber','whatsappUpdatedAt'])
+        && request.resource.data.whatsappNumber is string
+        && request.resource.data.whatsappNumber.size() >= 8
+        && request.resource.data.whatsappNumber.size() <= 18
+      );
+
       allow delete: if false;
     }
 
