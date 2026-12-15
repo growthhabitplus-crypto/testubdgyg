@@ -36,14 +36,14 @@ const firebaseConfig = {
 };
 let firebaseReady=false, db=null, currentUser=null, isWalletAdmin=false;
 const profileOverlay=document.getElementById('profileOverlay');
-const walletOverlay=document.getElementById('walletOverlay');
+const walletOverlay=document.getElementById('walletOverlay');\nconst adminOverlay=document.getElementById('adminOverlay');
 function openProfile(){profileOverlay.classList.add('open');profileOverlay.setAttribute('aria-hidden','false');document.body.classList.add('profile-open');}
 function closeProfile(){profileOverlay.classList.remove('open');profileOverlay.setAttribute('aria-hidden','true');document.body.classList.remove('profile-open');}
-function openWallet(){walletOverlay.classList.add('open');walletOverlay.setAttribute('aria-hidden','false');document.body.classList.add('profile-open');loadDepositHistory();if(isWalletAdmin)loadAdminDeposits();}
+function openWallet(){walletOverlay.classList.add('open');walletOverlay.setAttribute('aria-hidden','false');document.body.classList.add('profile-open');loadDepositHistory();}\nfunction openAdminPanel(){if(!currentUser||!isWalletAdmin){notify('Admin access প্রয়োজন।');return;}adminOverlay.classList.add('open');adminOverlay.setAttribute('aria-hidden','false');document.body.classList.add('profile-open');document.getElementById('adminSignedName').textContent=currentUser.displayName||'Administrator';document.getElementById('adminSignedEmail').textContent=currentUser.email||'';loadAdminDeposits();}\nfunction closeAdminPanel(){adminOverlay.classList.remove('open');adminOverlay.setAttribute('aria-hidden','true');document.body.classList.remove('profile-open');}
 function closeWallet(){walletOverlay.classList.remove('open');walletOverlay.setAttribute('aria-hidden','true');document.body.classList.remove('profile-open');}
 document.querySelectorAll('[data-close-profile]').forEach(el=>el.addEventListener('click',closeProfile));
-document.querySelectorAll('[data-close-wallet]').forEach(el=>el.addEventListener('click',closeWallet));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProfile();closeWallet();}});
+document.querySelectorAll('[data-close-wallet]').forEach(el=>el.addEventListener('click',closeWallet));\ndocument.querySelectorAll('[data-close-admin]').forEach(el=>el.addEventListener('click',closeAdminPanel));\ndocument.getElementById('adminShortcut').addEventListener('click',()=>{closeProfile();openAdminPanel();});\ndocument.getElementById('refreshAdminDeposits').addEventListener('click',loadAdminDeposits);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProfile();closeWallet();closeAdminPanel();}});
 function showSignedIn(user){
   document.getElementById('profileGuest').classList.add('hidden');document.getElementById('profileUser').classList.remove('hidden');
   document.getElementById('signedName').textContent=user.displayName||'Upgrader BD Customer';document.getElementById('signedEmail').textContent=user.email||'';
@@ -56,14 +56,14 @@ function showSignedOut(){
   const account=document.getElementById('profileBtn');account.querySelector('.avatar').textContent='👤';account.querySelector('small').textContent=lang==='bn'?'স্বাগতম':'Welcome';account.querySelector('b').textContent=lang==='bn'?'আমার অ্যাকাউন্ট':'My Account';
   document.getElementById('walletBalance').textContent='৳ 0.00';document.getElementById('walletModalBalance').textContent='৳ 0.00';
   document.getElementById('depositHistory').innerHTML='<p class="muted">Add Money history দেখতে Google Login করুন।</p>';
-  document.getElementById('adminDeposits').classList.add('hidden');isWalletAdmin=false;
+  document.getElementById('adminShortcut').classList.add('hidden');isWalletAdmin=false;
 }
 function formatTaka(value){return '৳ '+Number(value||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});}
 async function ensureWalletUser(user){
   const ref=db.collection('users').doc(user.uid), snap=await ref.get();
   if(!snap.exists) await ref.set({uid:user.uid,name:user.displayName||'',email:user.email||'',photoURL:user.photoURL||'',balance:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
   const adminSnap=await db.collection('admins').doc(user.uid).get();isWalletAdmin=adminSnap.exists;
-  document.getElementById('adminDeposits').classList.toggle('hidden',!isWalletAdmin);
+  document.getElementById('adminShortcut').classList.toggle('hidden',!isWalletAdmin);
   db.collection('users').doc(user.uid).onSnapshot(doc=>{
     const balance=doc.exists?Number(doc.data().balance||0):0;
     document.getElementById('walletBalance').textContent=formatTaka(balance);
@@ -89,7 +89,7 @@ async function loadAdminDeposits(){
     host.innerHTML=snap.docs.map(d=>{const r=d.data();return '<div class="admin-deposit-row" data-request="'+d.id+'"><b>'+escapeText(r.name||r.email||r.uid)+'</b><small>'+escapeText(r.method)+' · '+formatTaka(r.amount)+' · TrxID: '+escapeText(r.trxId)+'</small><div><button data-approve="'+d.id+'">Approve</button><button data-reject="'+d.id+'">Reject</button></div></div>';}).join('');
     host.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>reviewDeposit(b.dataset.approve,true));
     host.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>reviewDeposit(b.dataset.reject,false));
-  }catch(err){console.error(err);host.innerHTML='<p class="muted">Admin list load হয়নি। Admin Firestore rules ও admins document পরীক্ষা করুন।</p>';}
+  }catch(err){console.error(err);document.getElementById('adminPendingCount').textContent='!';host.innerHTML='<p class="muted">Admin list load হয়নি: '+escapeText(err.code||err.message)+'</p>';}
 }
 async function reviewDeposit(id,approve){
   if(!isWalletAdmin||!currentUser)return;
