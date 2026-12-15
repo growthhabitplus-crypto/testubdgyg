@@ -1,0 +1,115 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Public catalogue: clients can read, nobody can write from the website.
+    match /products/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Admin records are created manually in Firebase Console.
+    // A signed-in user can only check their own admin document.
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Wallet: customers may create their own zero-balance wallet.
+    // Only an admin transaction paired with a pending -> approved deposit
+    // can change the balance.
+    match /users/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.balance == 0;
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['balance', 'lastDepositRequestId', 'updatedAt'])
+        && request.resource.data.lastDepositRequestId is string
+        && exists(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId))
+        && existsAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId))
+        && get(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.uid == uid
+        && get(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.status == 'pending'
+        && getAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.status == 'approved'
+        && getAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.reviewedBy == request.auth.uid
+        && request.resource.data.balance
+             == resource.data.balance
+                + getAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.amount;
+
+      allow delete: if false;
+    }
+
+    // Deposit requests: client can create only their own pending request.
+    // TrxID is used as the document ID by the website, preventing duplicate IDs.
+    match /depositRequests/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.amount is int
+        && request.resource.data.amount >= 10
+        && request.resource.data.amount <= 50000
+        && request.resource.data.method in ['bKash', 'Nagad']
+        && request.resource.data.trxId is string
+        && request.resource.data.trxId.size() >= 6
+        && request.resource.data.trxId.size() <= 40;
+
+      allow get, list: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+
+      // Admin may approve/reject once. Approval must be atomic with the
+      // matching wallet increment in the same Firestore transaction.
+      allow update: if isAdmin()
+        && resource.data.status == 'pending'
+        && request.resource.data.status in ['approved', 'rejected']
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.amount == resource.data.amount
+        && request.resource.data.trxId == resource.data.trxId
+        && request.resource.data.method == resource.data.method
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'reviewedAt', 'reviewedBy'])
+        && request.resource.data.reviewedBy == request.auth.uid
+        && (
+          request.resource.data.status == 'rejected'
+          ||
+          (
+            exists(/databases/$(database)/documents/users/$(resource.data.uid))
+            && existsAfter(/databases/$(database)/documents/users/$(resource.data.uid))
+            && getAfter(/databases/$(database)/documents/users/$(resource.data.uid)).data.balance
+                 == get(/databases/$(database)/documents/users/$(resource.data.uid)).data.balance
+                    + resource.data.amount
+            && getAfter(/databases/$(database)/documents/users/$(resource.data.uid)).data.lastDepositRequestId == requestId
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // Orders remain customer-readable and customer-creatable only.
+    match /orders/{orderId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid;
+      allow read: if signedIn()
+        && (isAdmin() || resource.data.uid == request.auth.uid);
+      allow update, delete: if false;
+    }
+  }
+}
