@@ -474,3 +474,11 @@ main#home .hero-banner .hero-slide.hero-slide-three{background:linear-gradient(9
 main#home .hero-banner .hero-slide:after{display:none!important;}
 main#home .hero-banner .hero-slide .banner-visual{position:relative;z-index:2;}
 @media(max-width:640px){main#home .hero-banner .hero-slide.hero-slide-one,main#home .hero-banner .hero-slide.hero-slide-two,main#home .hero-banner .hero-slide.hero-slide-three{background-position:62% center!important;}}
+
+
+/* Restore the approved Upgrader BD gradient banner artwork; remove later stock-photo overrides */
+main#home .hero-banner .hero-slide::before{display:none!important;content:none!important}
+main#home .hero-banner .hero-slide.hero-slide-one{background:radial-gradient(circle at 82% 50%,#20d88a55,transparent 28%),linear-gradient(115deg,#052e25 0%,#08794b 58%,#12b978 100%)!important;background-image:radial-gradient(circle at 82% 50%,#20d88a55,transparent 28%),linear-gradient(115deg,#052e25 0%,#08794b 58%,#12b978 100%)!important}
+main#home .hero-banner .hero-slide.hero-slide-two{background:radial-gradient(circle at 82% 52%,#ff8a263d,transparent 30%),linear-gradient(115deg,#111827 0%,#182d43 55%,#a33d16 100%)!important;background-image:radial-gradient(circle at 82% 52%,#ff8a263d,transparent 30%),linear-gradient(115deg,#111827 0%,#182d43 55%,#a33d16 100%)!important}
+main#home .hero-banner .hero-slide.hero-slide-three{background:radial-gradient(circle at 83% 48%,#a78bfa55,transparent 29%),linear-gradient(115deg,#211447 0%,#51318c 56%,#087f78 100%)!important;background-image:radial-gradient(circle at 83% 48%,#a78bfa55,transparent 29%),linear-gradient(115deg,#211447 0%,#51318c 56%,#087f78 100%)!important}
+main#home .hero-banner .hero-slide .banner-visual{display:flex!important}
