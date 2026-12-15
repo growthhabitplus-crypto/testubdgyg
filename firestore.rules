@@ -98,7 +98,7 @@ service cloud.firestore {
              .hasOnly(['status', 'reviewedAt', 'reviewedBy'])
         && request.resource.data.reviewedBy == request.auth.uid
         && (
-          request.resource.data.status == 'rejected'
+          request.resource.data.status in ['processing', 'rejected']
           ||
           (
             exists(/databases/$(database)/documents/users/$(resource.data.uid))
