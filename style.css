@@ -376,3 +376,16 @@ body.profile-open{overflow:hidden}
 .ai-support-panel .ai-support-avatar{background:#fff;padding:4px;overflow:hidden}
 .ai-support-avatar img{width:100%;height:100%;object-fit:contain}
 @media(max-width:480px){.ff-package-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ff-package{min-height:105px;padding:6px}.ff-package>b{font-size:18px}}
+
+/* Refined header wallet top-up action */
+.header-balance{gap:9px;padding:6px 8px 6px 12px;border-color:#e3ebe5;background:linear-gradient(135deg,#fff 0%,#f5faf6 100%);box-shadow:0 2px 9px rgba(19,91,54,.045)}
+.header-balance>small{display:block;font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:#849188}
+.header-balance>b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:#175d3b}
+.header-balance .header-add-funds{position:relative;display:flex;align-items:center;justify-content:center;gap:0;width:34px;height:34px;min-width:34px;border:0;border-radius:50%;background:linear-gradient(145deg,#159765,#087747);color:#fff;box-shadow:0 3px 8px rgba(8,123,69,.22);font-size:23px;line-height:1;transition:transform .18s ease,box-shadow .18s ease}
+.header-balance .header-add-funds:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(8,123,69,.28)}
+.header-balance .header-add-funds:active{transform:scale(.94)}
+.add-funds-plus{font-size:24px;font-weight:400;line-height:1;margin-top:-2px}
+.add-funds-label{position:absolute;top:calc(100% + 4px);right:-2px;padding:2px 5px;border-radius:5px;background:#e8f5ed;color:#087747;font-size:7px;font-weight:900;letter-spacing:.07em;opacity:0;transform:translateY(-2px);transition:all .16s ease;pointer-events:none}
+.header-add-funds:hover .add-funds-label,.header-add-funds:focus-visible .add-funds-label{opacity:1;transform:translateY(0)}
+.header-add-funds:focus-visible{outline:3px solid #a8dfbd;outline-offset:3px}
+@media(max-width:520px){.header-balance{gap:7px;padding:5px 6px 5px 9px}.header-balance .header-add-funds{width:31px;height:31px;min-width:31px}}
