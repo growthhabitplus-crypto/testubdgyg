@@ -69,7 +69,6 @@ async function loadAdminOrders(){
  }catch(err){host.textContent='Orders load হয়নি: '+(err.code||err.message)}
 }
 $('refreshAdminOrders').addEventListener('click',loadAdminOrders);
-function oPaymentMethod(host,id){const row=host.querySelector('[data-save=\"'+id+'\"]')?.closest('.admin-order-row');return row?.dataset.paymentMethod||'bKash'}
 const originalOpen=window.openAdminPanel;
 window.openAdminPanel=function(){originalOpen();loadAdminOrders()};
 })();
