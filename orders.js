@@ -65,10 +65,11 @@ async function loadAdminOrders(){
   const snap=await db.collection('orders').limit(100).get();
   const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
   host.innerHTML=rows.length?rows.map(o=>'<article class="admin-order-row" data-payment-method="'+esc(o.paymentMethod)+'"><b>#'+esc(o.id.slice(0,8))+' · '+esc(o.name||o.email)+'</b><small>'+when(o.createdAt)+' · '+esc((o.items||[]).map(x=>x.name+' ×'+x.qty).join(', '))+'</small><small>'+money(o.total)+' · '+esc(o.paymentMethod)+' · '+esc(o.paymentStatus)+'</small>'+(o.trxId?'<small>TrxID: '+esc(o.trxId)+'</small>':'')+'<div><select data-status="'+o.id+'">'+['pending_payment','confirmed','processing','completed','cancelled'].map(v=>'<option value="'+v+'" '+(o.status===v?'selected':'')+'>'+status(v)+'</option>').join('')+'</select><button type="button" data-save="'+o.id+'">Update</button></div></article>').join(''):'<p>এখনো কোনো অর্ডার নেই।</p>';
-  host.querySelectorAll('[data-save]').forEach(b=>b.onclick=async()=>{const id=b.dataset.save;const select=host.querySelector('[data-status="'+id+'"]');try{await db.collection('orders').doc(id).update({status:select.value,paymentStatus:(select.value==='cancelled'?'rejected':(oPaymentMethod(host,id)==='Wallet'?'paid':'paid')),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),statusUpdatedBy:currentUser.uid});notify('Order status আপডেট হয়েছে।');loadAdminOrders()}catch(err){notify('Update হয়নি: '+(err.code||err.message))}});
+  host.querySelectorAll('[data-save]').forEach(b=>b.onclick=async()=>{const id=b.dataset.save;const select=host.querySelector('[data-status="'+id+'"]');try{await db.collection('orders').doc(id).update({status:select.value,paymentStatus:(select.value==='cancelled'?'rejected':(select.value==='pending_payment'?'pending_verification':'paid')),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),statusUpdatedBy:currentUser.uid});notify('Order status আপডেট হয়েছে।');loadAdminOrders()}catch(err){notify('Update হয়নি: '+(err.code||err.message))}});
  }catch(err){host.textContent='Orders load হয়নি: '+(err.code||err.message)}
 }
 $('refreshAdminOrders').addEventListener('click',loadAdminOrders);
-function oPaymentMethod(host,id){const row=host.querySelector('[data-save=\"'+id+'\"]')?.closest('.admin-order-row');return row?.dataset.paymentMethod||'bKash'}\nconst originalOpen=window.openAdminPanel;
+function oPaymentMethod(host,id){const row=host.querySelector('[data-save=\"'+id+'\"]')?.closest('.admin-order-row');return row?.dataset.paymentMethod||'bKash'}
+const originalOpen=window.openAdminPanel;
 window.openAdminPanel=function(){originalOpen();loadAdminOrders()};
 })();
