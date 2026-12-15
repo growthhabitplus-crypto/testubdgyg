@@ -44,7 +44,7 @@ $('checkoutForm').addEventListener('submit',async e=>{
  const trx=($('orderTrxId').value||'').trim().toUpperCase();
  if(method!=='Wallet'&&trx.length<6){notify('সঠিক TrxID দিন।');return}
  const items=cartProducts();const total=items.reduce((n,p)=>n+p.price,0);
- const ref=db.collection('orders').doc(method==='Wallet'?undefined:('pay_'+trx.replace(/[^A-Z0-9_-]/g,'')));const userRef=db.collection('users').doc(currentUser.uid);const btn=$('placeOrderBtn');btn.disabled=true;
+ const ref=method==='Wallet'?db.collection('orders').doc():db.collection('orders').doc('pay_'+trx.replace(/[^A-Z0-9_-]/g,''));const userRef=db.collection('users').doc(currentUser.uid);const btn=$('placeOrderBtn');btn.disabled=true;
  try{
   await db.runTransaction(async tx=>{
    if(method==='Wallet'){
@@ -69,6 +69,7 @@ async function loadAdminOrders(){
  }catch(err){host.textContent='Orders load হয়নি: '+(err.code||err.message)}
 }
 $('refreshAdminOrders').addEventListener('click',loadAdminOrders);
+document.querySelectorAll('input[name="orderPayment"]').forEach(r=>r.addEventListener('change',()=>{$('orderManualPayment').hidden=document.querySelector('input[name="orderPayment"]:checked').value==='Wallet'}));
 const originalOpen=window.openAdminPanel;
 window.openAdminPanel=function(){originalOpen();loadAdminOrders()};
 })();
