@@ -41,9 +41,9 @@ service cloud.firestore {
         && request.resource.data.uid == uid
         && request.resource.data.balance == 0;
 
-      allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['balance', 'lastDepositRequestId', 'updatedAt'])
+      allow update: if (
+        isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['balance', 'lastDepositRequestId', 'updatedAt'])
         && request.resource.data.lastDepositRequestId is string
         && exists(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId))
         && existsAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId))
@@ -51,9 +51,18 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.status == 'pending'
         && getAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.status == 'approved'
         && getAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.reviewedBy == request.auth.uid
-        && request.resource.data.balance
-             == resource.data.balance
-                + getAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.amount;
+        && request.resource.data.balance == resource.data.balance + getAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.amount
+      ) || (
+        signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['balance','lastOrderId','updatedAt'])
+        && request.resource.data.lastOrderId is string
+        && existsAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastOrderId))
+        && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastOrderId)).data.uid == uid
+        && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastOrderId)).data.paymentMethod == 'Wallet'
+        && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastOrderId)).data.paymentStatus == 'paid'
+        && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastOrderId)).data.status == 'confirmed'
+        && request.resource.data.balance == resource.data.balance - getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastOrderId)).data.total
+      );
 
       allow delete: if false;
     }
@@ -107,13 +116,32 @@ service cloud.firestore {
     // Orders remain customer-readable and customer-creatable only.
     match /orders/{orderId} {
       allow create: if signedIn()
-        && request.resource.data.uid == request.auth.uid;
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.total is number
+        && request.resource.data.total > 0
+        && request.resource.data.status in ['pending_payment','confirmed']
+        && (
+          (request.resource.data.paymentMethod == 'Wallet'
+            && request.resource.data.paymentStatus == 'paid'
+            && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid))
+            && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.lastOrderId == orderId
+            && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.balance
+                 == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.balance - request.resource.data.total)
+          ||
+          (request.resource.data.paymentMethod in ['bKash','Nagad']
+            && request.resource.data.paymentStatus == 'pending_verification'
+            && request.resource.data.status == 'pending_payment'
+            && request.resource.data.trxId is string
+            && request.resource.data.trxId.size() >= 6
+            && request.resource.data.trxId.size() <= 40)
+        );
       allow read: if signedIn()
         && (isAdmin() || resource.data.uid == request.auth.uid);
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt','statusUpdatedBy'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','paymentStatus','updatedAt','statusUpdatedBy'])
         && request.resource.data.status in ['pending_payment','confirmed','processing','completed','cancelled']
-        && request.resource.data.statusUpdatedBy == request.auth.uid;
+        && request.resource.data.statusUpdatedBy == request.auth.uid
+        && (request.resource.data.paymentMethod == 'Wallet' || request.resource.data.paymentStatus in ['paid','rejected','pending_verification']);
       allow delete: if false;
     }
   }
