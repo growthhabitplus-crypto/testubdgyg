@@ -428,3 +428,20 @@ body.profile-open{overflow:hidden}
 .order-card .order-product>div{display:grid;gap:4px;min-width:0}
 .order-card .order-product b{font-size:13px;color:#1d3c2a}
 .order-card .order-product small{font-size:11px;color:#758178;white-space:normal}
+
+/* Fresh rotating banner art */
+.hero-banner{background:#064d32}
+.hero-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:32px 7%;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .55s ease,transform .55s ease;z-index:1}
+.hero-slide.active{opacity:1;visibility:visible;transform:translateX(0)}
+.hero-slide-one{background:radial-gradient(circle at 82% 48%,#1bd58a66 0 12%,transparent 13%),linear-gradient(115deg,#063e2b,#08794b 58%,#10b979)}
+.hero-slide-two{background:radial-gradient(circle at 82% 55%,#ffca4b55 0 17%,transparent 18%),linear-gradient(115deg,#102b49,#075c68 55%,#11a77b)}
+.hero-slide-three{background:radial-gradient(circle at 82% 50%,#9c82ff66 0 16%,transparent 17%),linear-gradient(115deg,#29205b,#08654e 58%,#0ca36d)}
+.hero-slide .banner-visual{min-width:220px}
+.hero-slide-two .banner-visual{filter:hue-rotate(28deg)}
+.hero-slide-three .banner-visual{filter:hue-rotate(70deg)}
+.hero-slide .banner-copy{max-width:58%}
+.hero-banner .slider-controls{z-index:5}
+.hero-banner .banner-ribbon{z-index:4}
+.category-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:650px){.category-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-slide{padding:28px 6%}.hero-slide .banner-copy{max-width:72%}.hero-slide .banner-copy h1{font-size:27px}.hero-slide .banner-visual{min-width:80px;transform:scale(.78);transform-origin:right center}}
+.product-type{letter-spacing:.06em}
