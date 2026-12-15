@@ -48,7 +48,7 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId))
         && existsAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId))
         && get(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.uid == uid
-        && get(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.status == 'pending'
+        && get(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.status in ['pending', 'processing']
         && getAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.status == 'approved'
         && getAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.reviewedBy == request.auth.uid
         && request.resource.data.balance == resource.data.balance + getAfter(/databases/$(database)/documents/depositRequests/$(request.resource.data.lastDepositRequestId)).data.amount
@@ -88,8 +88,8 @@ service cloud.firestore {
       // Admin may approve/reject once. Approval must be atomic with the
       // matching wallet increment in the same Firestore transaction.
       allow update: if isAdmin()
-        && resource.data.status == 'pending'
-        && request.resource.data.status in ['approved', 'rejected']
+        && resource.data.status in ['pending', 'processing']
+        && request.resource.data.status in ['processing', 'approved', 'rejected']
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.amount == resource.data.amount
         && request.resource.data.trxId == resource.data.trxId
