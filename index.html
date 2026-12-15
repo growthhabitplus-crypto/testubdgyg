@@ -42,5 +42,25 @@
 </main>
 <footer><img src="assets/upgrader-logo.png" alt="Upgrader BD logo"><span data-en="ডিজিটাল চাহিদার সহজ সমাধান" data-bn="ডিজিটাল চাহিদার সহজ সমাধান">ডিজিটাল চাহিদার সহজ সমাধান</span><small>© <span id="year"></span> Upgrader BD. All rights reserved.</small></footer>
 <nav class="bottom-nav" aria-label="Mobile navigation"><a class="active" href="#home"><i>⌂</i><span data-en="Home" data-bn="হোম">হোম</span></a><a href="#orders" id="ordersNav"><i>▤</i><span data-en="Orders" data-bn="অর্ডার">অর্ডার</span></a><a href="#wallet" id="bottomAdd"><i>⊕</i><span data-en="Add Money" data-bn="অ্যাড মানি">অ্যাড মানি</span></a><a href="#support"><i>☏</i><span data-en="Support" data-bn="সাপোর্ট">সাপোর্ট</span></a><a href="#profile" id="bottomProfile"><i>♙</i><span data-en="Profile" data-bn="প্রোফাইল">প্রোফাইল</span></a></nav>
-<div class="toast" id="toast" role="status"></div><script src="script.js?v=5"></script>
+<section class="profile-overlay" id="profileOverlay" aria-hidden="true">
+ <div class="profile-backdrop" data-close-profile></div>
+ <div class="profile-panel" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <div class="profile-panel-head"><div><span class="eyebrow">UPGRADER BD ACCOUNT</span><h2 id="profileTitle" data-en="My Profile" data-bn="আমার প্রোফাইল">আমার প্রোফাইল</h2></div><button class="profile-close" data-close-profile aria-label="Close profile">×</button></div>
+  <div class="profile-guest" id="profileGuest">
+   <div class="profile-avatar guest-avatar" id="profileAvatar">👤</div>
+   <h3 data-en="Welcome to Upgrader BD" data-bn="Upgrader BD-তে স্বাগতম">Upgrader BD-তে স্বাগতম</h3>
+   <p data-en="Sign in to manage your orders, wallet and account." data-bn="আপনার অর্ডার, ওয়ালেট ও অ্যাকাউন্ট পরিচালনা করতে লগইন করুন।">আপনার অর্ডার, ওয়ালেট ও অ্যাকাউন্ট পরিচালনা করতে লগইন করুন।</p>
+   <button class="google-login" id="googleLoginBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.4 37.9 46.98 31.8 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a24 24 0 0 0 0 21.56l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.9 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-en="Continue with Google" data-bn="Google দিয়ে লগইন করুন">Google দিয়ে লগইন করুন</span></button>
+   <small class="profile-secure-note" data-en="Secure sign-in powered by Google" data-bn="Google-এর মাধ্যমে নিরাপদ লগইন">Google-এর মাধ্যমে নিরাপদ লগইন</small>
+  </div>
+  <div class="profile-user hidden" id="profileUser">
+   <div class="signed-user"><img id="signedAvatar" src="" alt="Profile photo"><div><b id="signedName">Customer</b><small id="signedEmail"></small></div><span class="verified-mark">✓</span></div>
+   <div class="profile-shortcuts"><button data-profile-action="orders"><i>▤</i><span data-en="My Orders" data-bn="আমার অর্ডার">আমার অর্ডার</span><b>›</b></button><button data-profile-action="wallet"><i>৳</i><span data-en="My Wallet" data-bn="আমার ওয়ালেট">আমার ওয়ালেট</span><b>›</b></button><button data-profile-action="support"><i>☏</i><span data-en="Support Center" data-bn="সাপোর্ট সেন্টার">সাপোর্ট সেন্টার</span><b>›</b></button><button data-profile-action="settings"><i>⚙</i><span data-en="Account Settings" data-bn="অ্যাকাউন্ট সেটিংস">অ্যাকাউন্ট সেটিংস</span><b>›</b></button></div>
+   <button class="signout-btn" id="signOutBtn" data-en="Sign out" data-bn="লগআউট">লগআউট</button>
+  </div>
+  <p class="auth-config-note" id="authConfigNote" data-en="Google sign-in will be enabled after Firebase setup." data-bn="Firebase সেটআপ সম্পন্ন হলে Google Login চালু হবে।">Firebase সেটআপ সম্পন্ন হলে Google Login চালু হবে।</p>
+ </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="script.js?v=6"></script>
 </body></html>

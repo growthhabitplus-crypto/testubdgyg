@@ -15,9 +15,61 @@ function render(){const q=(document.getElementById('searchInput')?.value||'').to
 function renderMore(){moreGrid.innerHTML=more.map(m=>`<div class="mini-product"><i>${m[0]}</i><span><b>${lang==='bn'?m[2]:m[1]}</b><small>${m[3]}</small></span></div>`).join('')}
 function notify(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
 function setLanguage(){document.documentElement.lang=lang;document.body.lang=lang;document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[lang]});document.querySelectorAll('[data-en-placeholder]').forEach(el=>el.placeholder=el.dataset[lang+'Placeholder']);document.getElementById('langBtn').textContent=lang==='bn'?'🇧🇩 বাংলা⌄':'🇬🇧 EN⌄';render();renderMore()}
-document.getElementById('langBtn').onclick=()=>{lang=lang==='bn'?'en':'bn';setLanguage()};document.getElementById('searchInput').addEventListener('input',render);document.getElementById('cartBtn').onclick=()=>notify(lang==='bn'?`আপনার কার্টে ${cart}টি ডেমো পণ্য আছে।`:`Your cart has ${cart} demo item(s).`);document.getElementById('menuBtn').onclick=()=>document.getElementById('mainNav').classList.toggle('open');document.getElementById('profileBtn').onclick=()=>notify(lang==='bn'?'কাস্টমার অ্যাকাউন্ট সুবিধা পরবর্তী ধাপে যুক্ত হবে।':'Customer account will be enabled in the next phase.');document.getElementById('addMoneyBtn').onclick=()=>notify(lang==='bn'?'ওয়ালেট ও পেমেন্ট সুবিধা এখনো ডেমো পর্যায়ে।':'Wallet and payment are demo-only for now.');document.getElementById('bottomAdd').onclick=e=>{e.preventDefault();document.getElementById('addMoneyBtn').click()};document.getElementById('bottomProfile').onclick=e=>{e.preventDefault();document.getElementById('profileBtn').click()};document.getElementById('ordersNav').onclick=e=>{e.preventDefault();notify(lang==='bn'?'অর্ডার হিস্ট্রি পরবর্তী ধাপে যুক্ত হবে।':'Order history will be added in the next phase.')};document.querySelector('.announce-close').onclick=()=>document.querySelector('.announcement').remove();document.getElementById('year').textContent=new Date().getFullYear();render();renderMore();
+document.getElementById('langBtn').onclick=()=>{lang=lang==='bn'?'en':'bn';setLanguage()};document.getElementById('searchInput').addEventListener('input',render);document.getElementById('cartBtn').onclick=()=>notify(lang==='bn'?`আপনার কার্টে ${cart}টি ডেমো পণ্য আছে।`:`Your cart has ${cart} demo item(s).`);document.getElementById('menuBtn').onclick=()=>document.getElementById('mainNav').classList.toggle('open');document.getElementById('profileBtn').onclick=()=>openProfile();document.getElementById('addMoneyBtn').onclick=()=>notify(lang==='bn'?'ওয়ালেট ও পেমেন্ট সুবিধা এখনো ডেমো পর্যায়ে।':'Wallet and payment are demo-only for now.');document.getElementById('bottomAdd').onclick=e=>{e.preventDefault();document.getElementById('addMoneyBtn').click()};document.getElementById('bottomProfile').onclick=e=>{e.preventDefault();openProfile()};document.getElementById('ordersNav').onclick=e=>{e.preventDefault();notify(lang==='bn'?'অর্ডার হিস্ট্রি পরবর্তী ধাপে যুক্ত হবে।':'Order history will be added in the next phase.')};document.querySelector('.announce-close').onclick=()=>document.querySelector('.announcement').remove();document.getElementById('year').textContent=new Date().getFullYear();render();renderMore();
 
 // V4 promotional carousel: auto-advance, arrows and pagination dots
 (()=>{const slides=[...document.querySelectorAll('.hero-slide')],dots=[...document.querySelectorAll('.slide-dot')];if(!slides.length)return;let index=0,timer;const show=n=>{index=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===index));dots.forEach((d,i)=>d.classList.toggle('active',i===index));};const restart=()=>{clearInterval(timer);timer=setInterval(()=>show(index+1),4500)};document.getElementById('slidePrev')?.addEventListener('click',()=>{show(index-1);restart()});document.getElementById('slideNext')?.addEventListener('click',()=>{show(index+1);restart()});dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);restart()}));const hero=document.querySelector('.hero-banner');hero?.addEventListener('mouseenter',()=>clearInterval(timer));hero?.addEventListener('mouseleave',restart);document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):restart());show(0);restart()})();
 // Fallback keeps the brand mark area visible if the logo asset path is incorrect.
 document.querySelectorAll('.brand img, footer img').forEach(img=>img.addEventListener('error',()=>{img.style.display='none';const fallback=document.createElement('strong');fallback.className='logo-text-fallback';fallback.textContent='Upgrader BD';img.parentElement.appendChild(fallback)}));
+
+
+// Customer profile + Google sign-in (Firebase Authentication)
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+  authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_YOUR_PROJECT_ID",
+  appId: "PASTE_YOUR_FIREBASE_APP_ID"
+};
+let firebaseReady = false;
+const profileOverlay = document.getElementById('profileOverlay');
+function openProfile(){profileOverlay.classList.add('open');profileOverlay.setAttribute('aria-hidden','false');document.body.classList.add('profile-open');}
+function closeProfile(){profileOverlay.classList.remove('open');profileOverlay.setAttribute('aria-hidden','true');document.body.classList.remove('profile-open');}
+document.querySelectorAll('[data-close-profile]').forEach(el=>el.addEventListener('click',closeProfile));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfile()});
+function showSignedIn(user){
+  document.getElementById('profileGuest').classList.add('hidden');
+  document.getElementById('profileUser').classList.remove('hidden');
+  document.getElementById('signedName').textContent=user.displayName||'Upgrader BD Customer';
+  document.getElementById('signedEmail').textContent=user.email||'';
+  const avatar=document.getElementById('signedAvatar');
+  if(user.photoURL){avatar.src=user.photoURL;avatar.style.display='block'}else{avatar.style.display='none'}
+  const account=document.getElementById('profileBtn');
+  account.querySelector('.avatar').textContent='✓';
+  account.querySelector('small').textContent=lang==='bn'?'অ্যাকাউন্ট':'Account';
+  account.querySelector('b').textContent=(user.displayName||'My Profile').split(' ')[0];
+  document.getElementById('authConfigNote').classList.add('hidden');
+}
+function showSignedOut(){
+  document.getElementById('profileGuest').classList.remove('hidden');
+  document.getElementById('profileUser').classList.add('hidden');
+  const account=document.getElementById('profileBtn');
+  account.querySelector('.avatar').textContent='👤';
+  account.querySelector('small').textContent=lang==='bn'?'স্বাগতম':'Welcome';
+  account.querySelector('b').textContent=lang==='bn'?'আমার অ্যাকাউন্ট':'My Account';
+}
+function hasFirebaseConfig(){return firebaseConfig.apiKey!=='PASTE_YOUR_FIREBASE_API_KEY'&&firebaseConfig.projectId!=='PASTE_YOUR_PROJECT_ID'}
+if(window.firebase&&hasFirebaseConfig()){
+  try{
+    if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+    firebaseReady=true;
+    firebase.auth().onAuthStateChanged(user=>user?showSignedIn(user):showSignedOut());
+    document.getElementById('authConfigNote').classList.add('hidden');
+  }catch(err){console.error('Firebase init error:',err)}
+}
+document.getElementById('googleLoginBtn').addEventListener('click',async()=>{
+  if(!firebaseReady){notify(lang==='bn'?'Google Login চালু করতে Firebase Configuration যোগ করতে হবে।':'Add Firebase configuration to enable Google sign-in.');return;}
+  try{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await firebase.auth().signInWithPopup(provider);notify(lang==='bn'?'Google Login সফল হয়েছে!':'Google sign-in successful!');}
+  catch(err){console.error(err);notify(lang==='bn'?'লগইন সম্পন্ন হয়নি: '+(err.code||'আবার চেষ্টা করুন'):'Sign-in failed: '+(err.code||'Please try again'));}
+});
+document.getElementById('signOutBtn').addEventListener('click',async()=>{if(firebaseReady){try{await firebase.auth().signOut();notify(lang==='bn'?'লগআউট হয়েছে।':'You are signed out.')}catch(e){notify('Could not sign out.')}}});
+document.querySelectorAll('[data-profile-action]').forEach(btn=>btn.addEventListener('click',()=>{const action=btn.dataset.profileAction;closeProfile();if(action==='wallet')document.getElementById('addMoneyBtn').click();else if(action==='support')document.getElementById('support').scrollIntoView({behavior:'smooth'});else notify(lang==='bn'?'এই সুবিধাটি পরবর্তী আপডেটে চালু হবে।':'This feature will be enabled in a future update.')}));
