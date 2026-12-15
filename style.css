@@ -357,3 +357,22 @@ body.profile-open{overflow:hidden}
 .payment-brand{display:inline-flex;align-items:center;justify-content:center;min-width:72px;height:34px;padding:0 9px;border-radius:8px;font-weight:900;letter-spacing:-.4px}
 .payment-brand.bkash{background:#fff0f4;color:#d12053}.payment-brand.nagad{background:#fff1e7;color:#e87522}
 @media(max-width:650px){.category-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-photo-grid .category-tile{min-height:140px}.ai-support-launcher{right:14px;bottom:86px}.ai-support-panel{right:14px;bottom:150px}}
+
+/* Free Fire top-up package selector */
+.ff-player-card{display:grid;gap:12px;padding:16px;border:1px solid #e7eee8;border-radius:16px;background:#fbfdfb}
+.ff-step-title{display:flex;align-items:center;gap:9px;margin:4px 0;font-size:15px;color:#173d2b}
+.ff-step-title>span{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#0b9560;color:#fff;font-weight:800}
+.ff-player-card>label{font-size:13px;font-weight:700}.ff-player-card>input{height:48px;width:100%;border:1px solid #dce6de;border-radius:12px;padding:0 13px;background:white;font:inherit}
+.ff-player-card>small{font-size:11px;color:#78877d;margin-top:-6px}
+.ff-package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ff-package{min-height:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #e2e9e3;border-radius:13px;background:#fff;color:#173d2b;cursor:pointer;padding:9px}
+.ff-package>span{font-size:21px}.ff-package>b{font-size:20px;color:#087b45}.ff-package>small{font-size:11px;color:#68796e}.ff-package>strong{font-size:14px}
+.ff-package.selected{border:2px solid #159565;background:#e8f5ec;box-shadow:0 0 0 2px #15956515}
+.payment-brand{gap:7px}.bkash-mark,.nagad-mark{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:7px;font-weight:900;font-size:16px}
+.bkash-mark{background:#d91d55;color:#fff;font-style:italic}.nagad-mark{background:#f47a20;color:#fff}
+.payment-option-icon.bkash,.payment-option-icon.nagad{display:grid;place-items:center}
+.ai-support-launcher{display:grid;place-items:center;padding:9px;overflow:hidden}
+.ai-support-launcher img{width:100%;height:100%;object-fit:contain;border-radius:50%;background:#fff}
+.ai-support-panel .ai-support-avatar{background:#fff;padding:4px;overflow:hidden}
+.ai-support-avatar img{width:100%;height:100%;object-fit:contain}
+@media(max-width:480px){.ff-package-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ff-package{min-height:105px;padding:6px}.ff-package>b{font-size:18px}}
