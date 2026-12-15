@@ -7,7 +7,7 @@
 <title>Upgrader BD — ডিজিটাল চাহিদার সহজ সমাধান</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <div class="announcement"><span class="announce-icon">↗</span><span data-en="Top up in seconds — support when you need it!" data-bn="দ্রুত টপ-আপ — প্রয়োজনেই পাশে সাপোর্ট!">দ্রুত টপ-আপ — প্রয়োজনেই পাশে সাপোর্ট!</span><button class="announce-close" aria-label="Close announcement">×</button></div>
@@ -68,13 +68,12 @@
  <div class="checkout-backdrop" data-close-checkout></div>
  <div class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
   <div class="profile-panel-head"><div><span class="eyebrow">UPGRADER BD CHECKOUT</span><h2 id="checkoutTitle">অর্ডার সম্পন্ন করুন</h2></div><button class="profile-close" type="button" data-close-checkout aria-label="Close">×</button></div>
-  <div class="checkout-step"><span>3</span><b>Payment Method</b></div><div id="checkoutItems"></div>
-  <div class="checkout-total"><span>সর্বমোট</span><strong id="checkoutTotal">৳0</strong></div>
+  <div class="checkout-steps"><div class="checkout-step"><span>1</span><b>Order Summary</b></div><div id="checkoutItems"></div><div class="checkout-total"><span>সর্বমোট</span><strong id="checkoutTotal">৳0</strong></div><div class="checkout-step"><span>2</span><b>Your Details</b></div><div class="checkout-step"><span>3</span><b>Payment Method</b></div><section class="checkout-wallet-card"><div><small>WALLET BALANCE</small><strong id="checkoutWalletBalance">৳ 0.00</strong></div><div class="wallet-checkmark">✓</div><small id="checkoutWalletHint">Wallet দিয়ে পেমেন্ট করলে অর্ডার কনফার্ম হবে।</small></section>
   <form id="checkoutForm">
-   <b>পেমেন্ট পদ্ধতি</b>
-   <label><input type="radio" name="orderPayment" value="Wallet" checked> Wallet Balance</label>
-   <label><input type="radio" name="orderPayment" value="bKash"> bKash (Send Money)</label>
-   <label><input type="radio" name="orderPayment" value="Nagad"> Nagad (Send Money)</label>
+   <b class="checkout-method-title">পেমেন্ট পদ্ধতি</b>
+   <label class="checkout-payment-option"><input type="radio" name="orderPayment" value="Wallet" checked><span class="payment-option-icon">▣</span><span><b>Wallet Balance</b><small id="checkoutWalletOption">৳ 0.00 available</small></span><strong class="payment-selected">✓</strong></label>
+   <label class="checkout-payment-option"><input type="radio" name="orderPayment" value="bKash"><span class="payment-option-icon bkash">b</span><span><b>bKash</b><small>Send Money</small></span></label>
+   <label class="checkout-payment-option"><input type="radio" name="orderPayment" value="Nagad"><span class="payment-option-icon nagad">N</span><span><b>Nagad</b><small>Send Money</small></span></label>
    <div id="orderManualPayment" hidden>
     <p class="payment-instruction">01622122011 নম্বরে Send Money করে TrxID দিন। অ্যাডমিন যাচাই করার পর অর্ডার নিশ্চিত হবে।</p>
     <label for="orderTrxId">Transaction ID (TrxID)</label>
@@ -92,5 +91,5 @@
  </div>
 </section>
 <div class="toast" id="toast" role="status"></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script><script src="script.js?v=14"></script><script src="orders.js?v=5"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script><script src="script.js?v=15"></script><script src="orders.js?v=6"></script>
 </body></html>
