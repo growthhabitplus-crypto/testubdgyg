@@ -235,3 +235,55 @@ body.profile-open{overflow:hidden}
 .checkout-panel form{gap:11px}
 .checkout-panel #placeOrderBtn{position:sticky;bottom:0;z-index:2;box-shadow:0 -7px 20px #f8fbf8;padding:15px;border-radius:12px;font-size:14px}
 @media(max-width:650px){.checkout-panel{height:min(94dvh,900px);padding:20px 16px calc(25px + env(safe-area-inset-bottom))}.checkout-panel .profile-panel-head h2{font-size:22px}.checkout-wallet-card strong{font-size:21px}}
+
+
+/* Refined English-first navigation and dedicated checkout page */
+.menu,.lang{display:none!important}
+.header{grid-template-columns:auto 1fr auto}
+.header-actions{gap:12px}
+.site-footer{display:flex;flex-direction:column;gap:18px;padding:34px max(22px,calc((100% - 1160px)/2));background:#092f20;color:#e9f5ed}
+.footer-main{display:grid;grid-template-columns:180px 1fr;gap:10px 28px;align-items:center}
+.site-footer img{width:155px;filter:brightness(0) invert(1)}
+.site-footer p{margin:0;color:#bfd2c5;font-size:13px}
+.footer-links{grid-column:2;display:flex;flex-wrap:wrap;gap:20px}
+.footer-links a{color:#fff;font-size:12px;text-decoration:none;font-weight:700}
+.footer-links a:hover{text-decoration:underline}
+.site-footer>small{padding-top:14px;border-top:1px solid #ffffff20;color:#b5cbbd}
+.checkout-page{position:fixed;inset:0;z-index:1200;background:#f4f7f5;overflow-y:auto;padding:0;display:none}
+.checkout-page.open{display:block}
+.checkout-page-shell{width:min(100%,900px);min-height:100vh;margin:0 auto;padding:22px 28px 60px;background:#fff;box-shadow:0 0 50px #143b2510}
+.checkout-page-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8eee9;padding-bottom:17px}
+.checkout-back{border:0;background:#f2f6f3;padding:10px 15px;border-radius:10px;color:#24553a;font-weight:700;cursor:pointer}
+.checkout-brand{font-size:13px;font-weight:900;letter-spacing:1px;color:#087b45}
+.checkout-brand span{display:block;text-align:right;font-size:8px;letter-spacing:1.5px;color:#84958a;margin-top:4px}
+.checkout-page-heading{padding:28px 0 20px}
+.checkout-page-heading h1{font-size:30px;margin:7px 0;color:#142d20}
+.checkout-page-heading p{color:#718078;font-size:13px;margin:0}
+.checkout-page .checkout-steps{display:grid;gap:12px}
+.checkout-page .checkout-step{display:flex;align-items:center;gap:10px;font-size:16px;margin-top:14px}
+.checkout-page .checkout-step span{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#138957;color:#fff;font-size:13px;font-weight:800}
+.checkout-page #checkoutItems{display:grid;gap:9px}
+.checkout-page .checkout-line{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #e6eee8;border-radius:13px;padding:15px;background:#fbfdfb}
+.checkout-page .checkout-line small{display:block;color:#829087;font-size:11px;margin-top:5px;line-height:1.6}
+.checkout-customer-details{display:grid;gap:7px;padding:12px;background:#f8faf8;border:1px solid #e8eee9;border-radius:12px}
+.customer-detail-line{display:grid;gap:4px}
+.customer-detail-line b{font-size:12px;color:#294936}
+.customer-detail-line small{font-size:11px;color:#718078;overflow-wrap:anywhere}
+.checkout-page .checkout-total{display:flex;justify-content:space-between;padding:17px 18px;background:#edf6ef;border-radius:13px;margin:4px 0}
+.checkout-page .checkout-total strong{font-size:23px;color:#087b45}
+.checkout-page .checkout-wallet-card{margin:4px 0 12px}
+.checkout-page form{display:grid;gap:10px}
+.checkout-page .checkout-payment-option{min-height:72px}
+.checkout-page #placeOrderBtn{margin-top:12px;width:100%;min-height:52px;border:0;border-radius:12px;background:#108653;color:white;font-size:15px;font-weight:800;cursor:pointer}
+.manual-payment-card{padding:15px;border-radius:14px;border:1px solid #e1eae3;background:#f8fbf8}
+.manual-payment-card>b{font-size:14px;color:#234532}
+.manual-payment-card p{font-size:12px;color:#6d7c72;line-height:1.5}
+.manual-pay-number{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px dashed #b9d2c1;border-radius:10px;padding:12px;font-weight:800;color:#087b45}
+.manual-pay-number button{border:0;background:#e8f4eb;color:#087b45;border-radius:7px;padding:7px 12px;font-weight:800}
+.manual-payment-card>small{display:block;color:#839087;margin-top:9px;font-size:10px}
+.policy-overlay{display:none;position:fixed;inset:0;z-index:1300;align-items:center;justify-content:center;padding:18px}
+.policy-overlay.open{display:flex}
+.policy-panel{position:relative;width:min(100%,680px);max-height:88vh;overflow:auto;background:#fff;border-radius:18px;padding:24px;box-shadow:0 20px 60px #0002}
+.policy-panel h3{font-size:15px;margin:18px 0 7px;color:#17432d}
+.policy-panel p,.policy-panel li{font-size:13px;line-height:1.7;color:#617168}
+@media(max-width:650px){.header{grid-template-columns:auto 1fr}.header nav{display:none}.header-actions{gap:7px}.header-balance{padding:6px 8px}.checkout-page-shell{padding:14px 16px calc(35px + env(safe-area-inset-bottom))}.checkout-page-heading{padding:22px 0 14px}.checkout-page-heading h1{font-size:26px}.footer-main{grid-template-columns:1fr}.footer-links{grid-column:1;gap:14px}.site-footer img{width:135px}}
