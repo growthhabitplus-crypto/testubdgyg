@@ -62,8 +62,6 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastOrderId)).data.paymentStatus == 'paid'
         && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastOrderId)).data.status == 'confirmed'
         && request.resource.data.balance == resource.data.balance - getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastOrderId)).data.total
-      );
-
       ) || (
         signedIn() && request.auth.uid == uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['whatsappNumber','whatsappUpdatedAt'])
