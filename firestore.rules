@@ -69,6 +69,7 @@ service cloud.firestore {
         && request.resource.data.amount <= 50000
         && request.resource.data.method in ['bKash', 'Nagad']
         && request.resource.data.trxId is string
+        && requestId == request.resource.data.trxId
         && request.resource.data.trxId.size() >= 6
         && request.resource.data.trxId.size() <= 40;
 
