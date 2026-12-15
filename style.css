@@ -458,3 +458,11 @@ body.profile-open{overflow:hidden}
 .hero-slide .banner-copy,.hero-slide .banner-visual{z-index:2}
 .hero-slide .banner-cta{position:relative;z-index:4}
 .hero-slide:focus-visible{outline:3px solid #ffdc51;outline-offset:-5px}
+
+/* Real photographic banner artwork: three distinct slide images */
+.hero-slide-one{background-image:linear-gradient(90deg,rgba(3,37,27,.98) 0%,rgba(3,65,44,.88) 43%,rgba(3,45,32,.18) 100%),url('https://images.unsplash.com/photo-1508349083404-75b96ae8f41a?auto=format&fit=crop&w=1800&q=85')!important;background-size:cover!important;background-position:center 52%!important}
+.hero-slide-two{background-image:linear-gradient(90deg,rgba(5,12,28,.98) 0%,rgba(7,20,42,.88) 42%,rgba(7,16,32,.18) 100%),url('https://payhip.com/cdn-cgi/image/format%3Dauto%2Cwidth%3D1500/https%3A/pe56d.s3.amazonaws.com/o_1jjbjdkqe1f2m152d14u419oruduc.png')!important;background-size:cover!important;background-position:center 52%!important}
+.hero-slide-three{background-image:linear-gradient(90deg,rgba(25,10,52,.98) 0%,rgba(48,22,88,.88) 43%,rgba(36,15,70,.18) 100%),url('https://lovableai.ai/assets/images/hero-image-D1uvJo3E.webp')!important;background-size:cover!important;background-position:center 48%!important}
+.hero-slide-one:after,.hero-slide-two:after,.hero-slide-three:after{display:none!important}
+.hero-slide .banner-copy{position:relative;z-index:3;text-shadow:0 2px 16px rgba(0,0,0,.2)}
+@media(max-width:640px){.hero-slide-one,.hero-slide-two,.hero-slide-three{background-position:58% center!important}.hero-slide{background-size:cover!important}}
