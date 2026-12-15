@@ -92,17 +92,35 @@ async function loadAdminDeposits(){
   }catch(err){console.error(err);host.innerHTML='<p class="muted">Admin list load হয়নি। Admin Firestore rules ও admins document পরীক্ষা করুন।</p>';}
 }
 async function reviewDeposit(id,approve){
-  if(!isWalletAdmin)return;
+  if(!isWalletAdmin||!currentUser)return;
   try{
     await db.runTransaction(async tx=>{
-      const reqRef=db.collection('depositRequests').doc(id),reqSnap=await tx.get(reqRef);
+      const reqRef=db.collection('depositRequests').doc(id);
+      const reqSnap=await tx.get(reqRef);
       if(!reqSnap.exists||reqSnap.data().status!=='pending')throw new Error('এই অনুরোধটি ইতিমধ্যে প্রসেস হয়েছে।');
-      const req=reqSnap.data(),userRef=db.collection('users').doc(req.uid),userSnap=await tx.get(userRef);
+      const req=reqSnap.data();
+      const userRef=db.collection('users').doc(req.uid);
+      const userSnap=await tx.get(userRef);
       if(!userSnap.exists)throw new Error('Customer wallet পাওয়া যায়নি।');
-      if(approve)tx.update(userRef,{balance:firebase.firestore.FieldValue.increment(Number(req.amount)),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-      tx.update(reqRef,{status:approve?'approved':'rejected',reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:currentUser.uid});
+      if(approve){
+        const oldBalance=Number(userSnap.data().balance||0);
+        const amount=Number(req.amount);
+        if(!Number.isSafeInteger(amount)||amount<10||amount>50000)throw new Error('Invalid deposit amount.');
+        tx.update(userRef,{
+          balance:oldBalance+amount,
+          lastDepositRequestId:id,
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+      tx.update(reqRef,{
+        status:approve?'approved':'rejected',
+        reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),
+        reviewedBy:currentUser.uid
+      });
     });
-    notify(approve?'Deposit approved; balance updated.':'Deposit rejected.');loadAdminDeposits();loadDepositHistory();
+    notify(approve?'Deposit approved; balance updated.':'Deposit rejected.');
+    loadAdminDeposits();
+    loadDepositHistory();
   }catch(err){console.error(err);notify(err.message||'Request update হয়নি।');}
 }
 document.getElementById('depositForm').addEventListener('submit',async e=>{
