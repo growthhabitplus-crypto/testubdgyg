@@ -99,3 +99,31 @@ body.profile-open{overflow:hidden}
 .status-pending,.status-approved,.status-rejected{font-size:9px;font-weight:800;border-radius:20px;padding:6px 8px;white-space:nowrap}.status-pending{background:#fff4d8;color:#9a6900}.status-approved{background:#e3f6e9;color:#087b45}.status-rejected{background:#fff0ed;color:#c34a35}
 .admin-deposits{padding-top:15px;border-top:1px solid #e1ebe4}.admin-deposit-row{display:block}.admin-deposit-row>div{display:flex;gap:8px;margin-top:9px}.admin-deposit-row button{border:0;border-radius:7px;padding:7px 11px;font-size:10px;font-weight:800;background:#e3f6e9;color:#087b45}.admin-deposit-row button[data-reject]{background:#fff0ed;color:#c34a35}
 @media(max-width:650px){.wallet-overlay{align-items:flex-end}.wallet-panel{width:100%;height:min(92dvh,850px);border-radius:22px 22px 0 0;padding:22px 16px calc(28px + env(safe-area-inset-bottom));transform:translateY(30px)}.wallet-overlay.open .wallet-panel{transform:translateY(0)}.wallet-panel-head h2{font-size:21px}}
+
+
+/* V8 standalone admin dashboard */
+.admin-overlay{position:fixed;inset:0;z-index:130;display:flex;justify-content:flex-end;visibility:hidden;pointer-events:none}
+.admin-overlay.open{visibility:visible;pointer-events:auto}
+.admin-backdrop{position:absolute;inset:0;background:rgba(4,28,18,.58);opacity:0;transition:opacity .22s}
+.admin-overlay.open .admin-backdrop{opacity:1}
+.admin-panel{position:relative;z-index:1;width:min(650px,100%);height:100%;overflow:auto;background:#f5faf6;padding:28px 25px 40px;box-shadow:-18px 0 55px #002b1d30;transform:translateX(35px);transition:transform .25s}
+.admin-overlay.open .admin-panel{transform:translateX(0)}
+.admin-panel-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:22px}
+.admin-panel-head h2{font-size:27px;color:#123e2b;margin:5px 0}
+.admin-panel-head p{font-size:11px;color:#7b8a80;margin:0}
+.admin-close{border:1px solid #dce9df;background:#fff;border-radius:50%;width:39px;height:39px;font-size:25px;color:#285a40;cursor:pointer;flex:none}
+.admin-welcome{background:linear-gradient(110deg,#073e2b,#0b8953);color:#fff;border-radius:15px;padding:17px 19px;display:grid;gap:4px}
+.admin-welcome span{font-size:9px;letter-spacing:1.5px;color:#b8e9ce;font-weight:800}
+.admin-welcome b{font-size:18px}.admin-welcome small{font-size:11px;color:#d4f2df}
+.admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.admin-stats article{background:#fff;border:1px solid #e1ebe4;border-radius:12px;padding:14px;display:grid;gap:5px}
+.admin-stats small{font-size:10px;color:#75867a}.admin-stats strong{font-size:21px;color:#16472f}
+.admin-queue{background:#fff;border:1px solid #e1ebe4;border-radius:15px;padding:16px}
+.admin-queue-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.admin-queue-head h3{font-size:14px;color:#19442e;margin:0}
+.admin-queue-head button{border:1px solid #dce9df;background:#f4faf5;color:#087b45;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:800}
+.admin-deposit-row{border:1px solid #e4eee6;background:#fbfdfb;border-radius:11px;padding:13px;margin:9px 0}
+.admin-deposit-row>div{display:flex;gap:8px;margin-top:10px}
+.admin-deposit-row button{border:0;border-radius:7px;padding:9px 13px;font-size:10px;font-weight:800;background:#e3f6e9;color:#087b45;cursor:pointer}
+.admin-deposit-row button[data-reject]{background:#fff0ed;color:#c34a35}
+@media(max-width:650px){.admin-overlay{align-items:flex-end}.admin-panel{width:100%;height:min(94dvh,900px);border-radius:22px 22px 0 0;padding:23px 17px calc(30px + env(safe-area-inset-bottom));transform:translateY(35px)}.admin-overlay.open .admin-panel{transform:translateY(0)}.admin-panel-head h2{font-size:23px}}
