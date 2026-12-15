@@ -73,3 +73,29 @@ footer img{object-fit:contain;background:transparent}
 .signout-btn{width:100%;margin-top:9px;border:1px solid #f1d7d2;background:#fff8f6;color:#c34a35;border-radius:10px;padding:12px;font-size:12px;font-weight:750;cursor:pointer}
 body.profile-open{overflow:hidden}
 @media(max-width:650px){.profile-panel{width:100%;height:min(88dvh,760px);margin-top:auto;border-radius:22px 22px 0 0;padding:23px 18px calc(28px + env(safe-area-inset-bottom));transform:translateY(35px)}.profile-overlay{align-items:flex-end}.profile-overlay.open .profile-panel{transform:translateY(0)}.profile-panel-head h2{font-size:24px}}
+
+/* V7 wallet, manual bKash/Nagad deposit and admin approval */
+.wallet-overlay{position:fixed;inset:0;z-index:110;display:flex;justify-content:flex-end;visibility:hidden;pointer-events:none}
+.wallet-overlay.open{visibility:visible;pointer-events:auto}
+.wallet-backdrop{position:absolute;inset:0;background:rgba(4,28,18,.52);opacity:0;transition:opacity .2s}
+.wallet-overlay.open .wallet-backdrop{opacity:1}
+.wallet-panel{position:relative;z-index:1;width:min(490px,100%);height:100%;overflow:auto;background:#f8fbf8;padding:25px 22px 35px;box-shadow:-18px 0 50px #002b1d25;transform:translateX(30px);transition:transform .25s}
+.wallet-overlay.open .wallet-panel{transform:translateX(0)}
+.wallet-panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.wallet-panel-head h2{font-size:23px;margin:5px 0;color:#123e2b}
+.wallet-close{border:1px solid #dce9df;background:#fff;border-radius:50%;width:38px;height:38px;font-size:25px;color:#285a40;cursor:pointer}
+.wallet-current{padding:15px 17px;border-radius:13px;background:linear-gradient(110deg,#08764a,#0ca96a);color:white;display:grid;gap:4px;margin-bottom:18px}
+.wallet-current small{font-size:11px;color:#d1f3df}.wallet-current strong{font-size:27px}
+.deposit-form{display:grid;gap:9px;background:#fff;border:1px solid #e2eee5;border-radius:15px;padding:17px}
+.deposit-form>label{font-size:12px;font-weight:700;color:#234b35;margin-top:4px}
+.deposit-form>input{width:100%;border:1px solid #dce9df;border-radius:9px;padding:12px;font-size:14px;outline-color:#0a9658}
+.payment-methods{display:grid;gap:8px}.payment-methods>label{display:flex;align-items:center;gap:10px;border:1px solid #e1ebe4;border-radius:10px;padding:10px;font-size:12px}.payment-methods input{accent-color:#087b45}.payment-methods small{display:block;color:#7b8a80;font-size:9px;margin-top:2px}
+.payment-brand{font-weight:900;font-size:13px;width:58px}.bkash{color:#d12053}.nagad{color:#ed6b22}
+.payment-instruction{font-size:11px;line-height:1.6;color:#5e7165;background:#f0f8f2;padding:10px;border-radius:8px;margin:3px 0}
+.deposit-submit{border:0;border-radius:9px;background:#087b45;color:#fff;padding:13px;font-size:13px;font-weight:800;cursor:pointer}.deposit-submit:disabled{opacity:.6}
+.deposit-hint,.muted{font-size:10px;color:#839087;line-height:1.5;margin:0}
+.deposit-history,.admin-deposits{margin-top:20px}.deposit-history h3,.admin-deposits h3{font-size:14px;color:#19442e;margin:0 0 10px}
+.deposit-row,.admin-deposit-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e4eee6;border-radius:10px;padding:11px;margin:7px 0}.deposit-row b,.deposit-row small,.admin-deposit-row b,.admin-deposit-row small{display:block}.deposit-row b,.admin-deposit-row b{font-size:11px}.deposit-row small,.admin-deposit-row small{font-size:9px;color:#7b8a80;margin-top:4px;word-break:break-word}
+.status-pending,.status-approved,.status-rejected{font-size:9px;font-weight:800;border-radius:20px;padding:6px 8px;white-space:nowrap}.status-pending{background:#fff4d8;color:#9a6900}.status-approved{background:#e3f6e9;color:#087b45}.status-rejected{background:#fff0ed;color:#c34a35}
+.admin-deposits{padding-top:15px;border-top:1px solid #e1ebe4}.admin-deposit-row{display:block}.admin-deposit-row>div{display:flex;gap:8px;margin-top:9px}.admin-deposit-row button{border:0;border-radius:7px;padding:7px 11px;font-size:10px;font-weight:800;background:#e3f6e9;color:#087b45}.admin-deposit-row button[data-reject]{background:#fff0ed;color:#c34a35}
+@media(max-width:650px){.wallet-overlay{align-items:flex-end}.wallet-panel{width:100%;height:min(92dvh,850px);border-radius:22px 22px 0 0;padding:22px 16px calc(28px + env(safe-area-inset-bottom));transform:translateY(30px)}.wallet-overlay.open .wallet-panel{transform:translateY(0)}.wallet-panel-head h2{font-size:21px}}
