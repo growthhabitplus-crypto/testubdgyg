@@ -130,7 +130,7 @@ document.getElementById('depositForm').addEventListener('submit',async e=>{
   if(trxId.length<6){notify('সঠিক TrxID দিন।');return;}
   const btn=document.getElementById('depositSubmit');btn.disabled=true;btn.textContent='জমা হচ্ছে...';
   try{
-    await db.collection('depositRequests').doc(trxId.toUpperCase()).set({uid:currentUser.uid,name:currentUser.displayName||'',email:currentUser.email||'',amount,method,accountNumber:'01622122011',accountType:'Personal',trxId,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    await db.collection('depositRequests').doc(trxId.toUpperCase()).set({uid:currentUser.uid,name:currentUser.displayName||'',email:currentUser.email||'',amount,method,accountNumber:'01622122011',accountType:'Personal',trxId:trxId.toUpperCase(),status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     e.target.reset();notify('অনুরোধ জমা হয়েছে। যাচাই শেষে ব্যালেন্স যোগ হবে।');loadDepositHistory();
   }catch(err){console.error(err);notify('জমা হয়নি: '+(err.code||err.message));}
   finally{btn.disabled=false;btn.textContent='TrxID জমা দিন';}
